@@ -60,6 +60,11 @@ app:
     threshold-frequency-per-hour: 50
     batch-size: 10
   external-services:
+    base-url: http://localhost:9090
     retry-attempts: 3
     connection-timeout-ms: 5000
     read-timeout-ms: 10000
+  cache:
+    interactions-ttl-seconds: 300
+    usage-ttl-seconds: 30
+    max-entries: 500

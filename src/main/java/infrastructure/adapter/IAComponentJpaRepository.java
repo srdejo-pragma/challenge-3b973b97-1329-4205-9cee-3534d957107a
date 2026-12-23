@@ -1,20 +1,18 @@
 package infrastructure.adapter;
 
 import domain.model.IAComponent;
-import domain.port.IAComponentRepository;
 import jakarta.persistence.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Repository
 public interface IAComponentJpaRepository extends JpaRepository<IAComponentJpaRepository.IAComponentEntity, UUID> {
 
-    List<IAComponentEntity> findByOptimizationStatusEntity(IAComponent.OptimizationStatus status);
+    List<IAComponentEntity> findByOptimizationStatus(IAComponent.OptimizationStatus status);
 
     @Entity
     @Table(name = "ia_components")
